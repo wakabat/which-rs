@@ -220,6 +220,11 @@ impl Sys for RealSys {
             .map(|_| true)
             .map_err(|e| io::Error::from_raw_os_error(e.raw() as i32))
     }
+
+    #[cfg(target_os = "zkvm")]
+    fn is_valid_executable(&self, _path: &Path) -> io::Result<bool> {
+        Ok(false)
+    }
 }
 
 impl<T> Sys for &T
